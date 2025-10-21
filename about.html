@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nosotros | Willian’s House Market</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="img/logo.png">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <div class="header-left">
+                <a href="index.html" class="logo-link">
+                    <img src="img/logo.png" alt="Logo Willian's House Market" class="logo">
+                </a>
+                <div class="header-text">
+                    <h1>Willian's House Market</h1>
+                    <p class="slogan">"Tu tienda de confianza, frescura y calidad en cada producto"</p>
+                </div>
+            </div>
+            <nav class="navbar">
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="index.html#products">Productos</a></li>
+                    <li><a href="index.html#contact">Contacto</a></li>
+                    <li><a href="about.html" class="active">Nosotros</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="hamburger-menu" id="hamburger-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+    <main>
+        <section class="about section">
+            <div class="container">
+                <h2>Sobre Nosotros</h2>
+                <p style="text-align: justify; max-width: 800px; margin: 0 auto 2rem auto;">
+                    Willian´s House Market 2022 C.A. es una empresa dedicada a la venta de víveres y productos de primera necesidad en la comunidad donde se aloje, ofreciendo un servicio cercano, confiable y de calidad a sus clientes. Con un enfoque en satisfacer las necesidades diarias de los habitantes de la zona, la empresa ha logrado consolidarse como un referente en la distribución de productos de consumo básico.<br><br>
+                    Su compromiso con la comunidad es brindar productos frescos, a precios competitivos, asegurando siempre la excelencia en el servicio.
+                </p>
+                <div class="about-mv" style="max-width: 800px; margin: 0 auto;">
+                    <h3>Visión</h3>
+                    <p style="text-align: justify;">
+                        Ser el establecimiento líder en la venta de víveres en la comunidad donde se aloje, destacándonos por nuestra calidad, confianza y atención al cliente, contribuyendo al bienestar y desarrollo de la comunidad a través de nuestros productos y servicios.
+                    </p>
+                    <h3>Misión</h3>
+                    <p style="text-align: justify;">
+                        Proveer a la comunidad productos de víveres y alimentos de la más alta calidad, ofreciendo un servicio cercano, eficiente y accesible, para satisfacer las necesidades diarias de nuestros clientes, contribuyendo al desarrollo y bienestar de la zona.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; Willian’s House Market 2022 C.A.</p>
+        </div>
+    </footer>
+    
+    <!-- Botón Volver Arriba -->
+    <button id="back-to-top" class="back-to-top" title="Volver arriba">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 4L4 12H9V20H15V12H20L12 4Z" fill="currentColor"/>
+        </svg>
+    </button>
+    
+    <script>
+        // Función para inicializar el menú hamburguesa
+        function initHamburgerMenu() {
+            const hamburger = document.getElementById('hamburger-menu');
+            const navMenu = document.getElementById('nav-menu');
+            
+            if (hamburger && navMenu) {
+                hamburger.addEventListener('click', function() {
+                    hamburger.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+                
+                // Cerrar menú al hacer clic en un enlace
+                const navLinks = navMenu.querySelectorAll('a');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        hamburger.classList.remove('active');
+                        navMenu.classList.remove('active');
+                    });
+                });
+                
+                // Cerrar menú al hacer clic fuera de él
+                document.addEventListener('click', function(event) {
+                    if (!hamburger.contains(event.target) && !navMenu.contains(event.target)) {
+                        hamburger.classList.remove('active');
+                        navMenu.classList.remove('active');
+                    }
+                });
+            }
+        }
+
+        // Inicializar menú hamburguesa cuando se carga la página
+        document.addEventListener('DOMContentLoaded', function() {
+            initHamburgerMenu();
+            initBackToTop();
+            initHeaderAnimation();
+        });
+
+        // Función para inicializar el botón volver arriba
+        function initBackToTop() {
+            const backToTopButton = document.getElementById('back-to-top');
+            
+            if (backToTopButton) {
+                // Mostrar/ocultar botón según el scroll
+                window.addEventListener('scroll', function() {
+                    if (window.pageYOffset > 300) {
+                        backToTopButton.classList.add('show');
+                    } else {
+                        backToTopButton.classList.remove('show');
+                    }
+                });
+                
+                // Scroll suave hacia arriba al hacer clic
+                backToTopButton.addEventListener('click', function() {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+        }
+
+        // Función para inicializar la animación del header
+        function initHeaderAnimation() {
+            const header = document.querySelector('.header');
+            let lastScrollY = window.pageYOffset;
+            let ticking = false;
+            
+            if (header) {
+                function updateHeader() {
+                    const currentScrollY = window.pageYOffset;
+                    
+                    // Ocultar header cuando se hace scroll hacia abajo, mostrar cuando se hace scroll hacia arriba
+                    if (currentScrollY > lastScrollY && currentScrollY > 100) {
+                        // Scroll hacia abajo y más de 100px
+                        header.classList.add('hidden');
+                    } else {
+                        // Scroll hacia arriba o cerca del top
+                        header.classList.remove('hidden');
+                    }
+                    
+                    lastScrollY = currentScrollY;
+                    ticking = false;
+                }
+                
+                function requestTick() {
+                    if (!ticking) {
+                        requestAnimationFrame(updateHeader);
+                        ticking = true;
+                    }
+                }
+                
+                window.addEventListener('scroll', requestTick);
+            }
+        }
+    </script>
+</body>
+</html> 
